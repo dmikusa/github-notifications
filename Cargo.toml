@@ -8,6 +8,11 @@ repository = "https://github.com/dmikusa/github-notifications"
 homepage = "https://github.com/dmikusa/github-notifications"
 description = "A local web app for managing GitHub notifications"
 
+# Keep an explicit homepage for the generated Homebrew formula even though it
+# matches repository.
+[lints.cargo]
+redundant_homepage = "allow"
+
 [dependencies]
 axum = "0.8"
 tokio = { version = "1", features = ["full"] }
