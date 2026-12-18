@@ -5,6 +5,7 @@ edition = "2021"
 rust-version = "1.85"
 license = "GPL-2.0-or-later"
 repository = "https://github.com/dmikusa/github-notifications"
+homepage = "https://github.com/dmikusa/github-notifications"
 description = "A local web app for managing GitHub notifications"
 
 [dependencies]
