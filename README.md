@@ -84,6 +84,29 @@ see [docs/testing.md](docs/testing.md) for the groups and how to add one.
 - [docs/architecture.md](docs/architecture.md) — C4 architecture diagrams.
 - [docs/plan.md](docs/plan.md) — implementation plan and phases.
 
+## Releasing
+
+Releases are staged from `main` as draft GitHub releases and published manually.
+
+1. Run **Actions → Bump version** with the next semver version. The workflow
+   updates `Cargo.toml` and `Cargo.lock`, opens a signed PR as the GitHub App bot,
+   and enables squash auto-merge.
+2. Once the PR merges, the push to `main` runs cargo-dist's **Release** workflow,
+   which builds the platform archives and `github-notifications.rb` and creates or
+   updates the draft release for the version in `Cargo.toml`. Later pushes to
+   `main` keep updating that draft.
+3. Review and publish the draft. Publishing creates the `v<version>` tag and runs
+   **Publish Homebrew formula** (commits `github-notifications.rb` to
+   `dmikusa/homebrew-tap`) and **OCI Image** (publishes
+   `ghcr.io/dmikusa/github-notifications:v<version>`).
+4. After publishing, run **Actions → Bump version** with the next version to start
+   staging the next draft. Pushes while `Cargo.toml` still names an already
+   published version are no-ops for the release workflow.
+
+The build configuration lives in `dist-workspace.toml`; `release.yml` is
+hand-edited to stage drafts (`allow-dirty = ["ci"]`). Homebrew publishing requires
+the `HOMEBREW_TAP_TOKEN` repository secret.
+
 ## License
 
 GPL-2.0-or-later. See [LICENSE](LICENSE).
